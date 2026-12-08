@@ -1,0 +1,93 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+
+// C-B005, C-B006, C-B007, C-B008, C-B009
+const major = [
+  { href: "#implantatsiia", phrase: "Немає зуба", what: "Імплантація, три системи на вибір", price: "від 400", unit: "EUR за 1 етап" },
+  { href: "#ortodontiia", phrase: "Нерівні зуби", what: "Самолігуючі брекети, елайнери CristaLine", price: "від 1 000", unit: "EUR" },
+];
+const minor = [
+  { href: "#kontakty", phrase: "Болить зуб", what: "Ургентна допомога, 1 000 грн" },
+  { href: "#rezultaty", phrase: "Хочу білішу усмішку", what: "Відбілювання Beyond і вініри" },
+  { href: "#tsiny", phrase: "Лікування і гігієна", what: "Пломби, канали під мікроскопом, профгігієна" },
+  { href: "#tsiny", phrase: "Для дитини", what: "Дитяча стоматологія, пластинки, дитяча профгігієна" },
+];
+---
+<Section id="zapyty" class="section zapyty" labelledby="zapyty-title">
+  <div class="container zapyty__grid">
+    <div class="zapyty__ask">
+      <h2 id="zapyty-title">З&nbsp;чим ви прийшли</h2>
+      <p class="muted">Оберіть свою ситуацію: покажемо ціну, умови і&nbsp;як записатися.</p>
+    </div>
+    <div class="zapyty__list">
+      <ul class="zapyty__major">
+        {major.map((m) => (
+          <li>
+            <a class="entry entry--major" href={m.href}>
+              <span class="entry__text">
+                <span class="entry__phrase">{m.phrase}</span>
+                <span class="entry__what">{m.what}</span>
+              </span>
+              <span class="entry__price num">{m.price}<span class="entry__unit">{m.unit}</span></span>
+              <Icon name="arrow" class="entry__arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ul class="zapyty__minor">
+        {minor.map((m) => (
+          <li>
+            <a class="entry" href={m.href}>
+              <span class="entry__text">
+                <span class="entry__phrase">{m.phrase}</span>
+                <span class="entry__what">{m.what}</span>
+              </span>
+              <Icon name="arrow" class="entry__arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="zapyty__all">
+        <FutureLink>Усі 8&nbsp;напрямів</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .zapyty__grid { display: grid; gap: var(--s-5); }
+  .zapyty__ask { display: grid; gap: var(--s-3); align-content: start; }
+  .zapyty__ask p { max-width: 30ch; }
+  .zapyty__list { min-width: 0; }
+  .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-4); padding-block: var(--s-4); border-top: var(--rule); text-decoration: none; color: var(--color-text); }
+  .entry__text { display: grid; gap: .25rem; min-width: 0; }
+  .entry__phrase { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h3); letter-spacing: var(--track-display); line-height: 1.2; transition: color var(--dur-fast) var(--ease-out); }
+  .entry__what { font-size: var(--fs-small); color: var(--color-text-muted); }
+  .entry__arrow { width: 24px; height: 24px; color: var(--color-link); transition: transform var(--dur-fast) var(--ease-out); }
+  .entry:hover .entry__phrase { color: var(--color-link); }
+  .entry:hover .entry__arrow, .entry:focus-visible .entry__arrow { transform: translateX(4px); }
+  .entry--major { grid-template-columns: minmax(0, 1fr) auto; padding-block: var(--s-5); }
+  .entry--major .entry__phrase { font-size: var(--fs-h2); line-height: 1.1; }
+  .entry__price { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h2); letter-spacing: var(--track-display); line-height: 1; color: var(--color-brand); }
+  .entry__unit { font-family: var(--font-body); font-size: var(--fs-small); letter-spacing: 0; color: var(--color-text-muted); }
+  .entry--major .entry__arrow { grid-column: 2; grid-row: 1 / span 2; }
+  .zapyty__minor { display: grid; }
+  .zapyty__all { padding-top: var(--s-3); border-top: var(--rule); }
+
+  @media (min-width: 48em) {
+    .zapyty__minor { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .entry--major { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .entry__price { grid-column: 2; grid-row: 1; flex-direction: column; align-items: flex-end; text-align: right; }
+    .entry--major .entry__arrow { grid-column: 3; grid-row: 1; }
+  }
+  @media (min-width: 64em) {
+    .zapyty__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .zapyty__ask { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+    .zapyty__list { grid-column: 5 / span 8; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entry:hover .entry__arrow, .entry:focus-visible .entry__arrow { transform: none; }
+  }
+</style>

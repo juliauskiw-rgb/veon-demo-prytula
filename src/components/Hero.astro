@@ -1,0 +1,121 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import Hours from "./Hours.astro";
+import { clinic, channels } from "../data/clinic";
+---
+<Section id="hero" class="hero" rec="W-R009,W-R013,W-R018,G-R002,M-R002" labelledby="hero-title">
+  <div class="hero__field on-brand">
+    <div class="container hero__grid">
+      <div class="hero__main">
+        <h1 id="hero-title" class="hero__title settle">Стоматологія у Львові, де ціну знаєте ще до візиту</h1>
+        <p class="hero__lead settle" style="--i:1">
+          Сімейна клініка з&nbsp;2018 року: <b>9&nbsp;лікарів</b>, 8&nbsp;напрямів, імплантація
+          <b class="num">від&nbsp;400&nbsp;EUR за&nbsp;1&nbsp;етап</b>, брекети <b class="num">від&nbsp;1&nbsp;000&nbsp;EUR</b>
+          і&nbsp;лікування каналів під мікроскопом.
+        </p>
+        <div class="hero__actions settle" style="--i:2">
+          <a class="btn btn--primary btn--lg hero__call" href={clinic.phone.href}>
+            <Icon name="phone" />Подзвонити
+          </a>
+          <details class="write" data-write>
+            <summary class="btn btn--ghost btn--lg"><Icon name="chat" />Написати</summary>
+            <ul class="write__list" aria-label="Месенджери">
+              <li><a href={channels.viber.href}><Icon name="viber" />Viber</a></li>
+              <li><a href={channels.telegram.href}><Icon name="telegram" />Telegram</a></li>
+              <li><a href={channels.whatsapp.href}><Icon name="whatsapp" />WhatsApp</a></li>
+            </ul>
+          </details>
+          <ul class="hero__msgr" aria-label="Написати в месенджер">
+            <li><a class="btn btn--ghost" href={channels.viber.href}><Icon name="viber" />Viber</a></li>
+            <li><a class="btn btn--ghost" href={channels.telegram.href}><Icon name="telegram" />Telegram</a></li>
+            <li><a class="btn btn--ghost" href={channels.whatsapp.href}><Icon name="whatsapp" />WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <aside class="hero__side" aria-label="Графік і адреса">
+        <Hours title={false} class="hero__hours" />
+        <p class="hero__sched num">Пн-Пт 9:00-21:00, Сб 9:00-15:00, Нд вихідний</p>
+        <a class="hero__address" href={clinic.address.map} target="_blank" rel="noopener">
+          <Icon name="pin" size={20} />
+          <span>{clinic.address.street}<span class="visually-hidden">, відкрити на карті</span></span>
+        </a>
+      </aside>
+    </div>
+  </div>
+  <picture class="hero__photo">
+    <source media="(min-width: 48em)" type="image/webp"
+      srcset="/images/cabinet-wide-960.webp 960w, /images/cabinet-wide-1440.webp 1440w, /images/cabinet-wide-1920.webp 1920w, /images/cabinet-wide-2560.webp 2560w"
+      sizes="100vw" width="2560" height="1097" />
+    <img src="/images/cabinet-43-800.webp"
+      srcset="/images/cabinet-43-480.webp 480w, /images/cabinet-43-800.webp 800w, /images/cabinet-43-1200.webp 1200w"
+      sizes="100vw" width="1200" height="900" fetchpriority="high" decoding="async"
+      alt="Кабінет Prytula Dental Studio: стоматологічні крісла, білі меблі і світлий кахель" />
+  </picture>
+</Section>
+
+<style>
+  .hero__field { padding-block: var(--s-5) var(--s-5); }
+  .hero__grid { display: grid; gap: var(--s-5); }
+  .hero__main { display: grid; gap: var(--s-4); min-width: 0; }
+  .hero__title { max-width: 17ch; }
+  .hero__lead { font-size: var(--fs-lead); color: var(--color-on-brand-muted); max-width: 40ch; line-height: 1.5; }
+  .hero__lead b { font-weight: var(--fw-body); color: var(--color-on-brand); }
+  .hero__actions { display: grid; gap: var(--s-2); margin-top: var(--s-1); }
+  .hero__call { width: 100%; }
+  .write { display: none; position: relative; }
+  .hero__msgr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-1); }
+  .hero__msgr .btn { width: 100%; min-height: 48px; padding-inline: var(--s-1); gap: .375rem; font-size: var(--fs-small); border-color: var(--color-on-brand-muted); }
+  .hero__side { display: grid; gap: var(--s-3); align-content: start; }
+  .hero__address { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; color: var(--color-on-brand); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .hero__address:hover { color: var(--color-accent); }
+  .hero__address svg { flex: none; color: var(--color-accent); }
+  .hero__side :global(.hours) { gap: 0; }
+  .hero__sched { color: var(--color-on-brand-muted); }
+  .hero__photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+  /* Mobile: the full schedule list stays out of the first screen; status + address only. */
+  :global(.hero .hero__hours .hours__list) { display: none; }
+
+  @media (min-width: 48em) {
+    .hero__side :global(.hours) { gap: var(--s-2); }
+    .hero__photo img { aspect-ratio: 21 / 9; max-height: 220px; }
+    .hero__actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-3); }
+    .hero__call { width: auto; }
+    .write { display: block; }
+    .hero__msgr, .hero__sched { display: none; }
+    :global(.hero .hero__hours .hours__list) { display: grid; }
+  }
+  @media (min-width: 64em) {
+    .hero__field { padding-block: var(--s-5) var(--s-5); }
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: end; }
+    .hero__main { grid-column: 1 / span 9; }
+    .hero__side { grid-column: 10 / span 3; padding-bottom: var(--s-1); }
+  }
+
+  /* «Написати»: details/summary works without JS; three real messenger links. */
+  .write summary { list-style: none; border-color: var(--color-on-brand-muted); }
+  .write summary::-webkit-details-marker { display: none; }
+  .write[open] summary { background: var(--color-brand-2); border-color: var(--color-on-brand); }
+  .write__list { position: absolute; left: 0; top: calc(100% + var(--s-1)); z-index: 5; display: grid; min-width: 14rem; padding: var(--s-1); background: var(--color-brand-2); border-radius: var(--radius); }
+  .write__list a { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; padding-inline: var(--s-2); border-radius: var(--radius); text-decoration: none; font-weight: var(--fw-strong); transition: background-color var(--dur-fast) var(--ease-out); }
+  .write__list a:hover { background: var(--color-brand); }
+  .write__list svg { color: var(--color-accent); }
+
+  /* Motion 1: headline, sentence and actions settle in from a visible start (opacity .01, 8 px). */
+  .settle { animation: settle var(--dur) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+  :global(.hero) { --settle-y: 6px; }
+  @media (min-width: 48em) { :global(.hero) { --settle-y: 8px; } }
+  @keyframes settle { from { opacity: .01; transform: translateY(var(--settle-y)); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .settle { animation: none; } }
+</style>
+
+<script>
+  const write = document.querySelector<HTMLDetailsElement>("[data-write]");
+  if (write) {
+    document.addEventListener("click", (e) => { if (write.open && !write.contains(e.target as Node)) write.open = false; });
+    write.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && write.open) { write.open = false; write.querySelector("summary")?.focus(); }
+    });
+  }
+</script>

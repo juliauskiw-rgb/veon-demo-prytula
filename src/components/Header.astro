@@ -1,0 +1,127 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import Hours from "./Hours.astro";
+import { clinic, channels, nav } from "../data/clinic";
+
+---
+<header class="site-header" data-rec="W-R010,S-R006">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="Prytula Dental Studio, на початок сторінки">
+      <img src="/images/logo-112.webp" srcset="/images/logo-112.webp 1x, /images/logo-224.webp 2x" width="101" height="112" alt="" />
+    </a>
+    <nav class="site-header__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__lang" aria-label="Мова сайту" role="group">
+      <span aria-current="true" lang="uk">UA</span>
+      <FutureLink soon={false}><span lang="en">EN</span></FutureLink>
+    </div>
+    <a class="site-header__phone num" href={clinic.phone.href}>{clinic.phone.label}</a>
+    <a class="site-header__icon site-header__icon--tel" href={clinic.phone.href} aria-label={`Подзвонити ${clinic.phone.label}`}>
+      <Icon name="phone" />
+    </a>
+    <a class="site-header__icon site-header__menu-btn" href="#footer-nav" aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
+      <Icon name="menu" />
+      <span class="visually-hidden">Меню</span>
+    </a>
+  </div>
+</header>
+
+<div class="mobile-menu on-brand" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+  <div class="container mobile-menu__inner">
+    <div class="mobile-menu__top">
+      <span class="mobile-menu__title">Меню</span>
+      <button type="button" class="site-header__icon mobile-menu__close" data-menu-close>
+        <Icon name="close" />
+        <span class="visually-hidden">Закрити</span>
+      </button>
+    </div>
+    <nav aria-label="Розділи сторінки, меню">
+      <ul class="mobile-menu__nav">
+        {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="mobile-menu__actions">
+      <a class="btn btn--primary" href={clinic.phone.href}><Icon name="phone" />Подзвонити</a>
+      <a class="btn btn--ghost" href={channels.viber.href}><Icon name="viber" />Viber</a>
+      <a class="btn btn--ghost" href={channels.telegram.href}><Icon name="telegram" />Telegram</a>
+    </div>
+    <Hours compact />
+  </div>
+</div>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: var(--rule); }
+  .site-header__bar { display: flex; align-items: center; gap: var(--s-3); height: var(--header-h); }
+  .site-header__logo { display: block; flex: none; margin-right: auto; border-radius: var(--radius); }
+  .site-header__logo img { height: 44px; width: auto; }
+  .site-header__nav, .site-header__lang, .site-header__phone { display: none; }
+  .site-header__nav ul { display: flex; gap: var(--s-4); }
+  .site-header__nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: var(--fw-body); color: var(--color-text); transition: color var(--dur-fast) var(--ease-out); }
+  .site-header__nav a:hover { color: var(--color-link); }
+  .site-header__lang { align-items: center; gap: var(--s-2); font-size: var(--fs-small); }
+  .site-header__lang [aria-current] { font-weight: var(--fw-strong); }
+  .site-header__phone { font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; min-height: 44px; align-items: center; color: var(--color-brand); }
+  .site-header__phone:hover { color: var(--color-link); }
+  .site-header__icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); color: var(--color-brand); border: 1px solid var(--color-rule); background: transparent; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out); }
+  .site-header__icon:hover { background: var(--color-surface); }
+  .site-header__icon:active { transform: translateY(1px); }
+  .site-header__icon--tel { background: var(--color-brand); color: var(--color-on-brand); border-color: var(--color-brand); }
+  .site-header__icon--tel:hover { background: var(--color-brand-2); }
+  @media (min-width: 64em) {
+    .site-header__logo img { height: 56px; }
+    .site-header__logo { margin-right: var(--s-5); }
+    .site-header__nav { display: block; margin-right: auto; }
+    .site-header__lang, .site-header__phone { display: inline-flex; }
+    .site-header__icon { display: none; }
+  }
+
+  .mobile-menu { position: fixed; inset: 0; z-index: 60; overflow-y: auto; }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu__inner { display: grid; gap: var(--s-5); padding-bottom: var(--s-6); }
+  .mobile-menu__top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
+  .mobile-menu__title { font-weight: var(--fw-strong); }
+  .mobile-menu__close { color: var(--color-on-brand); border-color: var(--color-on-brand-muted); }
+  .mobile-menu__close:hover { background: var(--color-brand-2); }
+  .mobile-menu__nav { display: grid; gap: var(--s-1); }
+  .mobile-menu__nav a { display: block; padding-block: var(--s-1); font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h3); letter-spacing: var(--track-display); text-decoration: none; }
+  .mobile-menu__actions { display: grid; gap: var(--s-2); }
+  .mobile-menu__actions .btn { width: 100%; }
+</style>
+
+<script>
+  const menu = document.getElementById("mobile-menu");
+  const openBtn = document.querySelector<HTMLAnchorElement>("[data-menu-open]");
+  const closeBtn = menu?.querySelector<HTMLButtonElement>("[data-menu-close]");
+  if (menu && openBtn && closeBtn) {
+    openBtn.setAttribute("role", "button");
+    const focusables = () => Array.from(menu.querySelectorAll<HTMLElement>("a[href], button"));
+    const open = () => {
+      menu.hidden = false;
+      openBtn.setAttribute("aria-expanded", "true");
+      document.documentElement.style.overflow = "hidden";
+      closeBtn.focus();
+    };
+    const close = (restore = true) => {
+      menu.hidden = true;
+      openBtn.setAttribute("aria-expanded", "false");
+      document.documentElement.style.overflow = "";
+      if (restore) openBtn.focus();
+    };
+    openBtn.addEventListener("click", (e) => { e.preventDefault(); open(); });
+    closeBtn.addEventListener("click", () => close());
+    menu.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", () => close(false)));
+    menu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;
+      const f = focusables();
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    window.matchMedia("(min-width: 64em)").addEventListener("change", (m) => { if (m.matches && !menu.hidden) close(false); });
+  }
+</script>

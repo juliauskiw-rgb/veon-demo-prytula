@@ -1,0 +1,83 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { implants, clinic, channels } from "../data/clinic";
+const max = Math.max(...implants.map((i) => i.price));
+---
+<Section id="implantatsiia" class="section implant on-brand" rec="W-R014" labelledby="implant-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="implant-title">Імплантація: три системи і&nbsp;ціна за&nbsp;етап</h2>
+      <p>Ціна вказана за&nbsp;1&nbsp;етап. Вартість 2&nbsp;етапу залежить від коронки. Оплата в&nbsp;гривні за&nbsp;курсом.</p>
+    </div>
+
+    <div class="implant__grid">
+      <ul class="bars" data-grow aria-label="Ціна 1 етапу імплантації за системами">
+        {implants.map((i, n) => (
+          <li class="bar" style={`--h:${(i.price / max).toFixed(3)}; --n:${n}`}>
+            <p class="bar__price num">{i.price}<span class="bar__cur">EUR</span></p>
+            <div class="bar__track" aria-hidden="true"><span class="bar__fill"></span></div>
+            <div class="bar__meta">
+              <h3>{i.system}</h3>
+              <p class="muted">{i.country}, за&nbsp;1&nbsp;етап</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="implant__terms">
+        <div class="guarantee">
+          <p class="guarantee__big">100&nbsp;% приживлення на&nbsp;1&nbsp;етапі</p>
+          <p class="muted">Якщо імплант не&nbsp;прижився, повторна імплантація за&nbsp;рахунок клініки.</p>
+        </div>
+        <div class="guarantee">
+          <p class="guarantee__big">2&nbsp;роки гарантії на&nbsp;2&nbsp;етап</p>
+          <p class="muted">За&nbsp;умови профоглядів раз на&nbsp;6&nbsp;місяців.</p>
+        </div>
+        <p class="implant__also">Також у&nbsp;клініці: кісткова пластика і&nbsp;синус-ліфтинг, тимчасові коронки. <a class="link" href="#likari">Хто лікуватиме</a></p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn--primary btn--lg" href={clinic.phone.href}><Icon name="phone" />Записатися до&nbsp;імплантолога</a>
+      <p class="cta-row__alt"><span>або напишіть:</span> <a class="link" href={channels.viber.href}>Viber</a> <a class="link" href={channels.telegram.href}>Telegram</a></p>
+      <FutureLink>Детальніше про імплантацію</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .implant__grid { display: grid; gap: var(--s-6); }
+  .bars { display: grid; gap: var(--s-4); }
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
+  .bar__price { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-price); line-height: 1; letter-spacing: var(--track-display); }
+  .bar__cur { font-family: var(--font-body); font-size: var(--fs-body); letter-spacing: 0; margin-left: .4em; color: var(--color-on-brand-muted); }
+  .bar__track { height: 14px; background: var(--color-brand-2); border-radius: var(--radius); overflow: hidden; }
+  .bar__fill { display: block; height: 100%; width: 100%; background: var(--color-accent); transform-origin: left center; transform: scaleX(var(--h)); transition: transform 500ms var(--ease-out); transition-delay: calc(var(--n) * 80ms); }
+  :global(.js) .bars:not(.is-in) .bar__fill { transform: scaleX(0); }
+  .bar__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); }
+  .bar__meta h3 { font-size: var(--fs-h3); }
+  .implant__terms { display: grid; gap: var(--s-5); align-content: start; }
+  .guarantee { display: grid; gap: var(--s-1); padding-top: var(--s-3); border-top: 1px solid var(--color-brand-2); }
+  .guarantee__big { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h3); letter-spacing: var(--track-display); line-height: 1.2; }
+  .implant__also { color: var(--color-on-brand-muted); max-width: 44ch; }
+
+  /* Desktop: vertical columns; the column height is the price (static), the fill grows into it. */
+  @media (min-width: 64em) {
+    .implant__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: end; }
+    .bars { grid-column: 1 / span 8; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: end; }
+    .bar { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-2); }
+    .bar__track { height: calc(var(--h) * 22rem); background: transparent; border-radius: 0; overflow: visible; }
+    .bar__fill { background: var(--color-brand-2); border-top: 3px solid var(--color-accent); border-radius: var(--radius) var(--radius) 0 0; transform-origin: center bottom; transform: none; transition-duration: var(--dur-grow); }
+    :global(.js) .bars:not(.is-in) .bar__fill { transform: scaleY(0); }
+    .bar__meta { flex-direction: column; gap: .25rem; padding-top: var(--s-2); border-top: 1px solid var(--color-on-brand-muted); }
+    .implant__terms { grid-column: 9 / span 4; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .bars:not(.is-in) .bar__fill { transform: scaleX(var(--h)); }
+  }
+  @media (prefers-reduced-motion: reduce) and (min-width: 64em) {
+    :global(.js) .bars:not(.is-in) .bar__fill { transform: none; }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+// Schedule from C-B002. Without JS: the plain schedule. With JS: today's row marked and a live status (Kyiv time).
+import { clinic } from "../data/clinic";
+interface Props { compact?: boolean; title?: boolean; class?: string; }
+const { compact = false, title = true, class: cls } = Astro.props;
+---
+<div class:list={["hours", compact && "hours--compact", cls]} data-hours>
+  {title && <p class="hours__title">Графік роботи</p>}
+  <div class="hours__status" data-hours-status role="status">Пн–Пт до&nbsp;21:00, Сб до&nbsp;15:00</div>
+  <dl class="hours__list num">
+    {clinic.hours.map((h) => (
+      <div class="hours__row" data-days={h.days.join(",")}>
+        <dt>{h.label}</dt>
+        <dd>{h.time}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .hours { display: grid; gap: var(--s-2); }
+  .hours__title { font-size: var(--fs-small); color: var(--color-text-muted); }
+  :global(.on-brand) .hours__title, :global(.on-ink) .hours__title { color: var(--color-on-brand-muted); }
+  .hours__status { font-weight: var(--fw-strong); min-height: 1.6em; }
+  :global(.on-brand) .hours__status.is-open { color: var(--color-accent); }
+  .hours__status.is-open { color: var(--color-accent-ink); }
+  .hours__list { margin: 0; display: grid; }
+  .hours__row { display: flex; justify-content: space-between; gap: var(--s-3); padding-block: var(--s-1); border-top: 1px solid var(--color-rule); }
+  :global(.on-brand) .hours__row, :global(.on-ink) .hours__row { border-top-color: var(--color-brand-2); }
+  .hours__row dt, .hours__row dd { margin: 0; }
+  .hours__row.is-today { font-weight: var(--fw-strong); }
+  .hours__row.is-today dt::after { content: " — сьогодні"; font-weight: var(--fw-body); }
+  .hours--compact .hours__row { padding-block: .25rem; }
+</style>
+
+<script>
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Kyiv", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+  const mins = Number(get("hour")) * 60 + Number(get("minute"));
+  // C-B002: weekdays 9–21, Saturday 9–15, Sunday closed
+  const close = day >= 1 && day <= 5 ? 21 * 60 : day === 6 ? 15 * 60 : 0;
+  let text: string;
+  let open = false;
+  if (close && mins >= 540 && mins < close) { open = true; text = `Зараз відчинено, до ${close / 60}:00`; }
+  else if (close && mins < 540) text = "Сьогодні відчинимо о 9:00";
+  else if (day >= 1 && day <= 4) text = "Зараз зачинено, завтра з 9:00";
+  else if (day === 5) text = "Зараз зачинено, у суботу з 9:00";
+  else if (day === 6) text = "Зараз зачинено, у понеділок з 9:00";
+  else text = "Сьогодні вихідний, у понеділок з 9:00";
+  document.querySelectorAll<HTMLElement>("[data-hours]").forEach((box) => {
+    const s = box.querySelector<HTMLElement>("[data-hours-status]");
+    if (s) { s.textContent = text; s.classList.toggle("is-open", open); }
+    box.querySelectorAll<HTMLElement>("[data-days]").forEach((row) => {
+      if ((row.dataset.days ?? "").split(",").includes(String(day))) row.classList.add("is-today");
+    });
+  });
+</script>

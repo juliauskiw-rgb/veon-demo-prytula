@@ -1,0 +1,62 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { founder, doctors, clinic, channels } from "../data/clinic";
+---
+<Section id="likari" class="section doctors" labelledby="doctors-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="doctors-title">Лікарі клініки</h2>
+      <p>У&nbsp;команді 9&nbsp;лікарів, 2&nbsp;адміністратори і&nbsp;4&nbsp;асистенти.</p>
+    </div>
+
+    <article class="founder">
+      <img class="founder__photo" src="/images/liubov-prytula-1000.webp"
+        srcset="/images/liubov-prytula-640.webp 640w, /images/liubov-prytula-1000.webp 1000w, /images/liubov-prytula-1396.webp 1396w"
+        sizes="(min-width: 64em) 58vw, 100vw" width="1396" height="930" loading="lazy" decoding="async"
+        alt="Любов Притула у кабінеті клініки" />
+      <div class="founder__text">
+        <h3 class="founder__name">{founder.name}</h3>
+        <p class="muted">{founder.role}</p>
+      </div>
+    </article>
+
+    <ul class="team">
+      {doctors.map((d) => (
+        <li class="doc">
+          <img src={`/images/${d.photo}-360.webp`} srcset={`/images/${d.photo}-360.webp 360w, /images/${d.photo}-640.webp 640w`}
+            sizes="(min-width: 64em) 15vw, (min-width: 48em) 22vw, 45vw" width="640" height="800" loading="lazy" decoding="async"
+            alt={`Лікар ${d.name}`} />
+          <p class="doc__name">{d.name}</p>
+          {d.note && <p class="doc__note">{d.note}</p>}
+        </li>
+      ))}
+    </ul>
+
+    <div class="cta-row">
+      <a class="btn btn--dark btn--lg" href={clinic.phone.href}><Icon name="phone" />Записатися до&nbsp;лікаря</a>
+      <p class="cta-row__alt"><span>або напишіть:</span> <a class="link" href={channels.viber.href}>Viber</a> <a class="link" href={channels.telegram.href}>Telegram</a></p>
+      <FutureLink>Сторінки лікарів</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .founder { display: grid; gap: var(--s-4); margin-bottom: var(--s-6); }
+  .founder__photo { width: 100%; height: auto; border-radius: var(--radius); }
+  .founder__text { display: grid; gap: var(--s-1); align-content: end; }
+  .founder__name { font-size: var(--fs-h2); }
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); }
+  .doc { display: grid; gap: var(--s-1); align-content: start; }
+  .doc img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--color-rule); }
+  .doc__name { font-family: var(--font-body); font-weight: var(--fw-strong); font-size: var(--fs-body); letter-spacing: 0; overflow-wrap: anywhere; }
+  .doc__note { font-size: var(--fs-small); color: var(--color-text-muted); }
+  @media (min-width: 48em) { .team { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 64em) {
+    .founder { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .founder__photo { grid-column: 1 / span 7; }
+    .founder__text { grid-column: 8 / span 5; padding-bottom: var(--s-3); }
+    .team { margin-left: calc((100% + var(--col-gap)) / 12 * 2); }
+  }
+</style>

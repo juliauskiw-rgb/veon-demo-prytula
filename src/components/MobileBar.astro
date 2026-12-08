@@ -1,0 +1,44 @@
+---
+// Sticky bottom bar on phones: appears after the hero, hides while #kontakty is on screen. JS only (an enhancement).
+import Icon from "./Icon.astro";
+import { clinic, channels } from "../data/clinic";
+---
+<div class="mbar" data-mbar data-rec="W-R010,W-R013,G-R002" aria-label="Швидкий зв'язок" role="region">
+  <a class="mbar__call" href={clinic.phone.href} tabindex="-1"><Icon name="phone" size={20} />Подзвонити</a>
+  <a class="mbar__alt" href={channels.viber.href} tabindex="-1"><Icon name="viber" size={20} />Viber</a>
+  <a class="mbar__alt" href={channels.telegram.href} tabindex="-1"><Icon name="telegram" size={20} />Telegram</a>
+</div>
+
+<style>
+  .mbar { display: none; }
+  @media (max-width: 63.99em) {
+    :global(.js) .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s-1); padding: var(--s-1) var(--gutter) calc(var(--s-1) + env(safe-area-inset-bottom)); background: var(--color-brand); transform: translateY(110%); transition: transform 220ms var(--ease-out); }
+    :global(.js) .mbar.is-on { transform: none; }
+    :global(.js) body { padding-bottom: 68px; }
+  }
+  .mbar a { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; min-height: 48px; border-radius: var(--radius-pill); font-weight: var(--fw-strong); font-size: var(--fs-small); text-decoration: none; transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .mbar a:active { transform: translateY(1px); }
+  .mbar__call { background: var(--color-accent); color: var(--color-brand); }
+  .mbar__alt { color: var(--color-on-brand); border: 1px solid var(--color-on-brand-muted); }
+  .mbar a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .mbar { transition: none; } .mbar a:active { transform: none; } }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-mbar]");
+  const hero = document.getElementById("hero");
+  const contacts = document.getElementById("kontakty");
+  if (bar && hero && contacts && "IntersectionObserver" in window) {
+    let pastHero = false, atContacts = false;
+    const links = bar.querySelectorAll("a");
+    const update = () => {
+      const on = pastHero && !atContacts;
+      bar.classList.toggle("is-on", on);
+      bar.setAttribute("aria-hidden", on ? "false" : "true");
+      links.forEach((a) => a.setAttribute("tabindex", on ? "0" : "-1"));
+    };
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; update(); }).observe(hero);
+    new IntersectionObserver(([e]) => { atContacts = e.isIntersecting; update(); }, { threshold: 0.05 }).observe(contacts);
+    update();
+  }
+</script>

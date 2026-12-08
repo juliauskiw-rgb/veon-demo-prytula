@@ -1,0 +1,83 @@
+/* Hallmark · shape: book page (hero → entries by task → price blocks → results → price list → doctors → contacts) · genre: editorial · theme: custom · job: book · idea: "Сайт як план лікування з кошторисом: кожен розділ — позиція з ціною, одиницею, умовою й лікарем" · vibe: "спокійно, точно, по-сімейному, ціна відкрита"
+ * paper: #F2F5F5 · accent: #15DDF8 · display: Geologica · body: Onest · hero: синє поле з H1 і лідом з цінами, Подзвонити і Написати, колонка графіка на сьогодні, під ним панорама кабінету · nav: light sticky bar, logo left, five anchors, UA/EN, phone right · footer: graphite info footer, address, hours, labelled channels · imagery: client photos · signature: пропорційні стовпчики цін імплантів Straumann / Alpha Dent / Osstem
+ * axes: mineral/geologica-300/cyan · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, рух обмежено чотирма ефектами зі змісту (стовпчики цін, повзунок До/Після) */
+/* Hallmark · answer F4 · cyan .btn--primary only on the blue field, .btn--dark only on light sections: one filled action per block, each surface has one recipe (concept.md §8.12) */
+/* Hallmark · answer 41 · accent-ink (#1B3A4F, 8:1 on cyan) and accent (#15DDF8): ink is for light surfaces, cyan for blue (concept.md §8.2) */
+/* Client design tokens from design/concept.md §8.2–8.4 (veon-concept: colors, fonts). */
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/geologica-cyrillic-wght-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/geologica-cyrillic-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/geologica-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/onest-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/onest-cyrillic-ext-400-normal.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/onest-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/onest-cyrillic-600-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/onest-cyrillic-ext-600-normal.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/onest-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Metric-adjusted fallbacks: less shift while the web fonts load. */
+@font-face { font-family: "Geologica Fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: "Onest Fallback"; src: local("Arial"); size-adjust: 101%; ascent-override: 98%; descent-override: 26%; line-gap-override: 0%; }
+
+:root {
+  color-scheme: light;
+  /* colour — concept.md §8.2 */
+  --color-brand: #1B3A4F;
+  --color-brand-2: #23475E;
+  --color-accent: #15DDF8;
+  --color-accent-ink: #1B3A4F;
+  --color-link: #0B6F7E; /* teal for links/hover on light surfaces, 5.6:1 on --color-bg */
+  --color-bg: #F2F5F5;
+  --color-surface: #FAFBFB;
+  --color-text: #14222C;
+  --color-text-muted: #4F5E68;
+  --color-on-brand-muted: #A9BCC7;
+  --color-rule: #D5DEE1;
+  --color-on-brand: var(--color-bg);
+  --focus-ring: var(--color-accent-ink);
+
+  /* type — concept.md §8.3 (1440 → 390) */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Onest", "Onest Fallback", system-ui, sans-serif;
+  --fs-h1: clamp(2.375rem, 1.493rem + 3.619vw, 4.75rem);
+  --fs-price: clamp(3.5rem, 2.571rem + 3.81vw, 6rem);
+  --fs-h2: clamp(2rem, 1.629rem + 1.524vw, 3rem);
+  --fs-h3: clamp(1.375rem, 1.236rem + .571vw, 1.75rem);
+  --fs-lead: clamp(1.125rem, 1.055rem + .286vw, 1.3125rem);
+  --fs-body: clamp(1rem, .977rem + .095vw, 1.0625rem);
+  --fs-small: clamp(.875rem, .852rem + .095vw, .9375rem);
+  --fw-display: 300;
+  --fw-body: 400;
+  --fw-strong: 600;
+  --track-display: -0.02em;
+  --measure: 64ch;
+
+  /* space — 4/8 scale, concept.md §8.4 */
+  --s-1: .5rem;
+  --s-2: .75rem;
+  --s-3: 1rem;
+  --s-4: 1.5rem;
+  --s-5: 2.5rem;
+  --s-6: 4rem;
+  --s-7: 6rem;
+  --s-8: 9rem;
+  --section-y: clamp(4.5rem, 2.829rem + 6.857vw, 9rem);
+  --gutter: clamp(1.25rem, .229rem + 4.19vw, 4rem);
+  --col-gap: clamp(1rem, .786rem + .952vw, 1.5rem);
+  --space: var(--gutter);
+  --container: 82rem;
+  --header-h: 56px;
+
+  /* shape */
+  --radius: 6px;
+  --radius-pill: 999px;
+  --rule: 1px solid var(--color-rule);
+
+  /* motion — concept.md §8.7 */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 160ms;
+  --dur-grow: 700ms;
+}
+@media (min-width: 64em) {
+  :root { --header-h: 72px; }
+}

@@ -1,0 +1,56 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import BeforeAfter from "./BeforeAfter.astro";
+import Icon from "./Icon.astro";
+import { clinic, channels } from "../data/clinic";
+---
+<Section id="rezultaty" class="section results" rec="W-R017,S-R007" labelledby="results-title">
+  <div class="container results__grid">
+    <div class="results__intro">
+      <h2 id="results-title">Результати: вініри до&nbsp;і&nbsp;після</h2>
+      <p class="muted">Потягніть межу на&nbsp;фото або скористайтеся стрілками клавіатури.</p>
+      <dl class="results__prices">
+        <div>
+          <dt>Вініри</dt>
+          <dd class="num">від&nbsp;13&nbsp;000&nbsp;грн <span>за&nbsp;зуб</span></dd>
+        </div>
+        <div>
+          <dt>Кабінетне відбілювання Beyond (США)</dt>
+          <dd class="num">5&nbsp;000&nbsp;грн <span>2&nbsp;щелепи</span></dd>
+        </div>
+      </dl>
+      <div class="cta-row">
+        <a class="btn btn--dark btn--lg" href={clinic.phone.href}><Icon name="phone" />Записатися на&nbsp;консультацію</a>
+        <p class="cta-row__alt"><span>або напишіть:</span> <a class="link" href={channels.viber.href}>Viber</a> <a class="link" href={channels.telegram.href}>Telegram</a></p>
+        <FutureLink>Усі результати</FutureLink>
+      </div>
+    </div>
+    <div class="results__cases">
+      <BeforeAfter before="veneers-1-before" after="veneers-1-after" label="Випадок 1, вініри" caption="Випадок 1. Роботи Prytula Dental Studio" />
+      <BeforeAfter before="veneers-2-before" after="veneers-2-after" label="Випадок 2, вініри" caption="Випадок 2. Роботи Prytula Dental Studio" />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .results { background: var(--color-surface); }
+  .results__grid { display: grid; gap: var(--s-6); }
+  .results__intro { display: grid; gap: var(--s-3); align-content: start; }
+  .results__prices { margin: var(--s-3) 0 0; display: grid; }
+  .results__prices > div { display: grid; gap: .25rem; padding-block: var(--s-3); border-top: var(--rule); }
+  .results__prices dt { font-size: var(--fs-small); color: var(--color-text-muted); }
+  .results__prices dd { margin: 0; font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h2); line-height: 1.05; letter-spacing: var(--track-display); color: var(--color-brand); }
+  .results__prices dd span { font-family: var(--font-body); font-size: var(--fs-small); letter-spacing: 0; color: var(--color-text-muted); }
+  .results__intro .cta-row { margin-top: var(--s-3); }
+  .results__cases { display: grid; gap: var(--s-5); min-width: 0; }
+  @media (min-width: 48em) {
+    .results__cases { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: start; }
+    .results__cases > :global(:nth-child(2)) { margin-top: var(--s-7); }
+  }
+  @media (min-width: 64em) {
+    .results__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .results__intro { grid-column: 1 / span 4; }
+    .results__cases { grid-column: 5 / span 8; }
+  }
+</style>

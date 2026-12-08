@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Zapyty from "../components/Zapyty.astro";
+import Implant from "../components/Implant.astro";
+import Ortho from "../components/Ortho.astro";
+import Results from "../components/Results.astro";
+import Prices from "../components/Prices.astro";
+import Doctors from "../components/Doctors.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { clinic, channels } from "../data/clinic";
+
+// JSON-LD Dentist (concept.md §8.8): facts from client.json, no rating, url after publication.
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: clinic.name,
+  telephone: "+380970008015",
+  email: clinic.email.label,
+  foundingDate: "2018",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Виговського, 5Б", addressLocality: "Львів", addressCountry: "UA" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "21:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "15:00" },
+  ],
+  sameAs: [channels.instagram.href, channels.facebook.href],
+};
+---
+<Base lang="uk" title="Prytula Dental Studio — стоматологія у Львові з цінами" description="Сімейна стоматологія у Львові з 2018 року: імплантація від 400 EUR за 1 етап, брекети, елайнери, лікування під мікроскопом. Вул. Виговського, 5Б, до 21:00.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Zapyty />
+  <Implant />
+  <Ortho />
+  <Results />
+  <Prices />
+  <Doctors />
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
+
+<script>
+  import "../scripts/grow.ts";
+</script>

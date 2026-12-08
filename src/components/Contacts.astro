@@ -1,0 +1,77 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import Hours from "./Hours.astro";
+import { clinic, channels } from "../data/clinic";
+
+const main = [
+  { icon: "phone", label: "Подзвонити", sub: clinic.phone.label, href: clinic.phone.href, primary: true },
+  { icon: "viber", label: "Viber", sub: "написати", href: channels.viber.href },
+  { icon: "telegram", label: "Telegram", sub: "@prytulalviv", href: channels.telegram.href },
+  { icon: "whatsapp", label: "WhatsApp", sub: "написати", href: channels.whatsapp.href },
+  { icon: "messenger", label: "Messenger", sub: "Facebook", href: channels.messenger.href },
+  { icon: "mail", label: "E-mail", sub: clinic.email.label, href: clinic.email.href },
+] as const;
+---
+<Section id="kontakty" class="section contacts on-brand" rec="W-R016,W-R017,S-R006" labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__where">
+      <h2 id="contacts-title">Як дістатися і&nbsp;записатися</h2>
+      <p class="contacts__address">{clinic.address.street.replace("вул. ", "вул. ")}</p>
+      <p class="muted">{clinic.address.city}, {clinic.address.district}</p>
+      <a class="btn btn--ghost" href={clinic.address.map} target="_blank" rel="noopener"><Icon name="pin" />Відкрити на&nbsp;карті</a>
+      <Hours class="contacts__hours" />
+    </div>
+    <div class="contacts__channels">
+      <ul class="channels">
+        {main.map((c) => (
+          <li>
+            <a class:list={["channel", "primary" in c && c.primary && "channel--primary"]} href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel={c.href.startsWith("http") ? "noopener" : undefined}>
+              <Icon name={c.icon} />
+              <span class="channel__text"><span class="channel__label">{c.label}</span><span class="channel__sub num">{c.sub}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="contacts__social-title muted">Клініка в&nbsp;соцмережах</p>
+      <ul class="social">
+        <li><a class="link" href={channels.instagram.href} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a class="link" href={channels.facebook.href} target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .contacts__grid { display: grid; gap: var(--s-6); }
+  .contacts__where, .contacts__channels { min-width: 0; }
+  .contacts__where { display: grid; gap: var(--s-3); align-content: start; justify-items: start; }
+  .contacts__address { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h2); letter-spacing: var(--track-display); line-height: 1.1; margin-top: var(--s-3); }
+  .contacts__where .btn { border-color: var(--color-on-brand-muted); }
+  .contacts__where :global(.contacts__hours) { justify-self: stretch; margin-top: var(--s-4); max-width: 26rem; }
+  .channels { display: grid; gap: var(--s-2); }
+  .channel { display: flex; align-items: center; gap: var(--s-3); min-height: 64px; padding: var(--s-2) var(--s-4); border-radius: var(--radius-pill); border: 1px solid var(--color-on-brand-muted); text-decoration: none; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .channel svg { flex: none; color: var(--color-accent); }
+  .channel:hover { background: var(--color-brand-2); border-color: var(--color-on-brand); }
+  .channel:active { transform: translateY(1px); }
+  .channel__text { display: grid; min-width: 0; }
+  .channel__label { font-weight: var(--fw-strong); }
+  .channel__sub { font-size: var(--fs-small); color: var(--color-on-brand-muted); overflow-wrap: anywhere; }
+  .channel--primary { background: var(--color-accent); color: var(--color-brand); border-color: var(--color-accent); }
+  .channel--primary svg { color: var(--color-brand); }
+  .channel--primary .channel__sub { color: var(--color-brand); }
+  .channel--primary:hover { background: var(--color-on-brand); border-color: var(--color-on-brand); }
+  .contacts__social-title { margin-top: var(--s-5); font-size: var(--fs-small); }
+  .social { display: flex; gap: var(--s-4); }
+  .social a { display: inline-flex; min-height: 44px; align-items: center; }
+  @media (min-width: 48em) {
+    .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .channels li:first-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 64em) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .contacts__where { grid-column: 1 / span 5; }
+    .contacts__channels { grid-column: 7 / span 6; }
+  }
+  @media (prefers-reduced-motion: reduce) { .channel:active { transform: none; } }
+</style>

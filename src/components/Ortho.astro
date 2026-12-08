@@ -1,0 +1,74 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { braces, clinic, channels, fmt } from "../data/clinic";
+const max = Math.max(...braces.map((b) => b.price));
+---
+<Section id="ortodontiia" class="section ortho" rec="W-R014" labelledby="ortho-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="ortho-title">Ортодонтія: брекети й&nbsp;елайнери</h2>
+      <p>Усі брекети в&nbsp;клініці самолігуючі. Ціни в&nbsp;EUR за&nbsp;видами систем.</p>
+    </div>
+    <div class="ortho__grid">
+      <ul class="hbars" data-grow aria-label="Ціни на самолігуючі брекети">
+        {braces.map((b, n) => (
+          <li class="hbar" style={`--h:${(b.price / max).toFixed(3)}; --n:${n}`}>
+            <div class="hbar__row">
+              <h3>{b.name}</h3>
+              <p class="hbar__price num">{fmt(b.price)}<span>EUR</span></p>
+            </div>
+            <div class="hbar__track" aria-hidden="true"><span class="hbar__fill"></span></div>
+          </li>
+        ))}
+      </ul>
+      <div class="ortho__side">
+        <div class="ortho__item">
+          <h3>Елайнери CristaLine</h3>
+          <p class="muted">Виробництво: Німеччина. Ціну ортодонт назве після консультації.</p>
+        </div>
+        <div class="ortho__item">
+          <h3>Для дітей</h3>
+          <p class="muted">Пластинки і&nbsp;дитяча стоматологія в&nbsp;одній клініці.</p>
+        </div>
+        <div class="ortho__item">
+          <p class="ortho__consult"><span class="num">500&nbsp;грн</span> консультація ортодонта</p>
+          <p class="muted">Що входить у&nbsp;вартість брекетів, уточнить ортодонт на&nbsp;консультації.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn--dark btn--lg" href={clinic.phone.href}><Icon name="phone" />Записатися до&nbsp;ортодонта</a>
+      <p class="cta-row__alt"><span>або напишіть:</span> <a class="link" href={channels.viber.href}>Viber</a> <a class="link" href={channels.telegram.href}>Telegram</a></p>
+      <FutureLink>Детальніше про ортодонтію</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .ortho__grid { display: grid; gap: var(--s-6); }
+  .hbars { display: grid; gap: var(--s-4); }
+  .hbar { display: grid; gap: var(--s-1); }
+  .hbar__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s-3); }
+  .hbar__row h3 { font-family: var(--font-body); font-weight: var(--fw-strong); font-size: var(--fs-body); letter-spacing: 0; }
+  .hbar__price { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h2); line-height: 1; letter-spacing: var(--track-display); color: var(--color-brand); }
+  .hbar__price span { font-family: var(--font-body); font-size: var(--fs-small); letter-spacing: 0; margin-left: .4em; color: var(--color-text-muted); }
+  .hbar__track { height: 10px; background: var(--color-rule); border-radius: var(--radius); overflow: hidden; }
+  .hbar__fill { display: block; height: 100%; background: var(--color-brand); transform-origin: left center; transform: scaleX(var(--h)); transition: transform var(--dur-grow) var(--ease-out); transition-delay: calc(var(--n) * 80ms); }
+  :global(.js) .hbars:not(.is-in) .hbar__fill { transform: scaleX(0); }
+  .ortho__side { display: grid; gap: var(--s-4); align-content: start; }
+  .ortho__item { display: grid; gap: var(--s-1); padding-top: var(--s-3); border-top: var(--rule); }
+  .ortho__consult { font-weight: var(--fw-strong); }
+  .ortho__consult .num { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h3); letter-spacing: var(--track-display); margin-right: .3em; color: var(--color-brand); }
+  @media (min-width: 64em) {
+    .ortho__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .hbars { grid-column: 1 / span 7; gap: var(--s-5); }
+    .ortho__side { grid-column: 9 / span 4; }
+    .hbar__track { height: 14px; }
+  }
+  @media (max-width: 47.99em) { .hbar__fill { transition-duration: 500ms; } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .hbars:not(.is-in) .hbar__fill { transform: scaleX(var(--h)); }
+  }
+</style>

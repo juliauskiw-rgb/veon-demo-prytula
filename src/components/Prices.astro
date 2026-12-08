@@ -1,0 +1,68 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { priceList, clinic, channels } from "../data/clinic";
+---
+<Section id="tsiny" class="section prices" rec="W-R014,S-R007" labelledby="prices-title">
+  <div class="container prices__grid">
+    <div class="prices__head">
+      <h2 id="prices-title">Ціни на&nbsp;часті процедури</h2>
+      <p class="muted">За&nbsp;прайс-листом клініки, у&nbsp;гривнях. Остаточну вартість визначає лікар після огляду.</p>
+    </div>
+    <div class="prices__body">
+      <table class="ptable">
+        <caption class="visually-hidden">Ціни на часті процедури, грн</caption>
+        <thead>
+          <tr><th scope="col">Процедура</th><th scope="col">Ціна, грн</th></tr>
+        </thead>
+        <tbody>
+          {priceList.map((r) => (
+            <tr>
+              <th scope="row">{r.item}</th>
+              <td class="num">{r.price}{r.unit && <span class="ptable__unit"> {r.unit}</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="prices__band on-brand">
+        <p class="prices__band-title">Знижки для ЗСУ та&nbsp;УБД</p>
+        <p>Умови знижки уточнюйте за&nbsp;телефоном <a class="link num" href={clinic.phone.href}>{clinic.phone.label}</a></p>
+      </div>
+      <p class="prices__ins">Для пацієнтів зі&nbsp;страховкою готуємо пакет документів для відшкодування у&nbsp;страховій компанії.</p>
+
+      <div class="cta-row">
+        <a class="btn btn--dark btn--lg" href={clinic.phone.href}><Icon name="phone" />Записатися на&nbsp;прийом</a>
+        <p class="cta-row__alt"><span>або напишіть:</span> <a class="link" href={channels.viber.href}>Viber</a> <a class="link" href={channels.telegram.href}>Telegram</a></p>
+        <FutureLink>Повний прайс</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .prices__grid { display: grid; gap: var(--s-5); }
+  .prices__head { display: grid; gap: var(--s-3); align-content: start; }
+  .prices__head p { max-width: 34ch; }
+  .prices__body { min-width: 0; }
+  .ptable { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+  .ptable thead th { font-size: var(--fs-small); font-weight: var(--fw-body); color: var(--color-text-muted); text-align: left; padding-bottom: var(--s-2); }
+  .ptable thead th:last-child, .ptable td { text-align: right; }
+  .ptable tbody th { text-align: left; font-weight: var(--fw-body); padding: var(--s-2) var(--s-3) var(--s-2) 0; }
+  .ptable tbody tr { border-top: var(--rule); }
+  .ptable tbody tr:last-child { border-bottom: var(--rule); }
+  .ptable td { padding-block: var(--s-2); white-space: nowrap; font-weight: var(--fw-strong); color: var(--color-brand); vertical-align: top; }
+  .ptable__unit { display: block; font-weight: var(--fw-body); font-size: var(--fs-small); color: var(--color-text-muted); }
+  .prices__band { margin-top: var(--s-5); padding: var(--s-4); border-radius: var(--radius); display: grid; gap: var(--s-1); }
+  .prices__band-title { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h3); letter-spacing: var(--track-display); line-height: 1.2; }
+  .prices__band p:last-child { color: var(--color-on-brand-muted); }
+  .prices__band .link { white-space: nowrap; }
+  .prices__ins { margin-top: var(--s-4); padding-top: var(--s-3); border-top: var(--rule); max-width: 56ch; }
+  @media (min-width: 64em) {
+    .prices__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .prices__head { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+    .prices__body { grid-column: 6 / span 7; }
+    .ptable tbody th, .ptable td { padding-block: var(--s-3); }
+  }
+</style>
