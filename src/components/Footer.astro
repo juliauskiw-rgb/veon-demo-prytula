@@ -1,13 +1,14 @@
 ---
 import FutureLink from "./FutureLink.astro";
 import { clinic, channels, nav } from "../data/clinic";
+const B = import.meta.env.BASE_URL;
 const year = 2026;
 ---
 <footer class="footer on-ink" data-rec="W-R011,W-R016,S-R006">
   <div class="container footer__grid">
     <div class="footer__brand">
       <a href="#top" class="footer__logo" aria-label="Prytula Dental Studio, на початок сторінки">
-        <img src="/images/logo-light-112.webp" srcset="/images/logo-light-112.webp 1x, /images/logo-light-224.webp 2x" width="101" height="112" alt="" loading="lazy" />
+        <img src={`${B}images/logo-light-112.webp`} srcset={`${B}images/logo-light-112.webp 1x, ${B}images/logo-light-224.webp 2x`} width="101" height="112" alt="" loading="lazy" />
       </a>
       <p>Prytula Dental Studio, сімейна стоматологія у&nbsp;Львові з&nbsp;2018&nbsp;року.</p>
     </div>

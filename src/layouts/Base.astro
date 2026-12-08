@@ -1,4 +1,5 @@
 ---
+import geoFont from "../fonts/geologica-cyrillic-wght-normal.woff2?url";
 import "../styles/tokens.css";
 import "../styles/global.css";
 
@@ -17,8 +18,8 @@ const { lang, title, description, canonical } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="robots" content="noindex" />
-    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/images/logo-112.webp" type="image/webp" />
+    <link rel="preload" href={geoFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}images/logo-112.webp`} type="image/webp" />
     <slot name="head" />
   </head>
   <body id="top">

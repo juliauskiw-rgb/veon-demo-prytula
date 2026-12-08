@@ -3,6 +3,7 @@ import Section from "./Section.astro";
 import FutureLink from "./FutureLink.astro";
 import Icon from "./Icon.astro";
 import { founder, doctors, clinic, channels } from "../data/clinic";
+const B = import.meta.env.BASE_URL;
 ---
 <Section id="likari" class="section doctors" labelledby="doctors-title">
   <div class="container">
@@ -12,8 +13,8 @@ import { founder, doctors, clinic, channels } from "../data/clinic";
     </div>
 
     <article class="founder">
-      <img class="founder__photo" src="/images/liubov-prytula-1000.webp"
-        srcset="/images/liubov-prytula-640.webp 640w, /images/liubov-prytula-1000.webp 1000w, /images/liubov-prytula-1396.webp 1396w"
+      <img class="founder__photo" src={`${B}images/liubov-prytula-1000.webp`}
+        srcset={`${B}images/liubov-prytula-640.webp 640w, ${B}images/liubov-prytula-1000.webp 1000w, ${B}images/liubov-prytula-1396.webp 1396w`}
         sizes="(min-width: 64em) 58vw, 100vw" width="1396" height="930" loading="lazy" decoding="async"
         alt="Любов Притула у кабінеті клініки" />
       <div class="founder__text">
@@ -25,7 +26,7 @@ import { founder, doctors, clinic, channels } from "../data/clinic";
     <ul class="team">
       {doctors.map((d) => (
         <li class="doc">
-          <img src={`/images/${d.photo}-360.webp`} srcset={`/images/${d.photo}-360.webp 360w, /images/${d.photo}-640.webp 640w`}
+          <img src={`${B}images/${d.photo}-360.webp`} srcset={`${B}images/${d.photo}-360.webp 360w, ${B}images/${d.photo}-640.webp 640w`}
             sizes="(min-width: 64em) 15vw, (min-width: 48em) 22vw, 45vw" width="640" height="800" loading="lazy" decoding="async"
             alt={`Лікар ${d.name}`} />
           <p class="doc__name">{d.name}</p>

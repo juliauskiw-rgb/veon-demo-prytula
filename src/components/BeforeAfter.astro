@@ -1,9 +1,10 @@
 ---
+const B = import.meta.env.BASE_URL;
 // «До/Після» comparison. Without JS: a fixed 50/50 split. With JS: a native range input drives the boundary
 // (mouse, touch, arrow keys by 5 %). Only clip-path and transform change.
 interface Props { before: string; after: string; caption: string; label: string; }
 const { before, after, caption, label } = Astro.props;
-const src = (n: string) => ({ src: `/images/${n}-700.webp`, srcset: `/images/${n}-700.webp 700w, /images/${n}-1400.webp 1400w` });
+const src = (n: string) => ({ src: `${B}images/${n}-700.webp`, srcset: `${B}images/${n}-700.webp 700w, ${B}images/${n}-1400.webp 1400w` });
 const b = src(before), a = src(after);
 ---
 <figure class="ba" data-ba style="--pos: 50%">

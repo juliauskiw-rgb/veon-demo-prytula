@@ -3,6 +3,7 @@ import Section from "./Section.astro";
 import Icon from "./Icon.astro";
 import Hours from "./Hours.astro";
 import { clinic, channels } from "../data/clinic";
+const B = import.meta.env.BASE_URL;
 ---
 <Section id="hero" class="hero" rec="W-R009,W-R013,W-R018,G-R002,M-R002" labelledby="hero-title">
   <div class="hero__field on-brand">
@@ -45,10 +46,10 @@ import { clinic, channels } from "../data/clinic";
   </div>
   <picture class="hero__photo">
     <source media="(min-width: 48em)" type="image/webp"
-      srcset="/images/cabinet-wide-960.webp 960w, /images/cabinet-wide-1440.webp 1440w, /images/cabinet-wide-1920.webp 1920w, /images/cabinet-wide-2560.webp 2560w"
+      srcset={`${B}images/cabinet-wide-960.webp 960w, ${B}images/cabinet-wide-1440.webp 1440w, ${B}images/cabinet-wide-1920.webp 1920w, ${B}images/cabinet-wide-2560.webp 2560w`}
       sizes="100vw" width="2560" height="1097" />
-    <img src="/images/cabinet-43-800.webp"
-      srcset="/images/cabinet-43-480.webp 480w, /images/cabinet-43-800.webp 800w, /images/cabinet-43-1200.webp 1200w"
+    <img src={`${B}images/cabinet-43-800.webp`}
+      srcset={`${B}images/cabinet-43-480.webp 480w, ${B}images/cabinet-43-800.webp 800w, ${B}images/cabinet-43-1200.webp 1200w`}
       sizes="100vw" width="1200" height="900" fetchpriority="high" decoding="async"
       alt="Кабінет Prytula Dental Studio: стоматологічні крісла, білі меблі і світлий кахель" />
   </picture>
